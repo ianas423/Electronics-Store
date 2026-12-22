@@ -48,7 +48,7 @@ export default function AdminDashboardPage() {
   const [tab, setTab] = useState('catalog');
   const [search, setSearch] = useState('');
   const [form, setForm] = useState(EMPTY_FORM);
-  const [adminUser, setAdminUser] = useState('admin');
+  const [adminUser, setAdminUser] = useState('');
   const [adminPass, setAdminPass] = useState('');
   const [showPass, setShowPass] = useState(false);
 
@@ -101,7 +101,7 @@ export default function AdminDashboardPage() {
                 className="form-control"
                 value={adminUser}
                 onChange={(e) => setAdminUser(e.target.value)}
-                placeholder="admin or admin@alsyedelectronics.pk"
+                placeholder="Enter admin username"
                 required
               />
             </div>

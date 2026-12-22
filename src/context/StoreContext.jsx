@@ -226,8 +226,8 @@ export function StoreProvider({ children }) {
 
   const loginAdmin = (username, password) => {
     const cleanUser = (username || '').trim().toLowerCase();
-    const validUser = cleanUser === 'admin' || cleanUser === 'admin@alsyedelectronics.pk';
-    const validPass = password === 'Alsyed@2026';
+    const validUser = cleanUser === 'admin';
+    const validPass = password === 'anas@123';
 
     if (validUser && validPass) {
       sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');

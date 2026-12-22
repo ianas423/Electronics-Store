@@ -8,7 +8,6 @@ import {
   User,
   Menu,
   X,
-  Shield,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatPKR } from '../data/products';
@@ -163,21 +162,6 @@ export default function Navbar() {
 
         {/* Action Icons */}
         <div className="header-actions">
-          <Link
-            to="/admin"
-            className="btn btn-sm"
-            style={{
-              border: '1px solid rgba(255,255,255,0.28)',
-              color: '#FFFFFF',
-              padding: '7px 12px',
-              background: 'rgba(255,255,255,0.06)',
-            }}
-            title="Admin Dashboard"
-          >
-            <Shield size={15} />
-            <span>Admin</span>
-          </Link>
-
           <Link
             to="/account"
             className="icon-action-btn"
