@@ -164,7 +164,14 @@ export default function ShopPage() {
                 className="form-control"
                 placeholder="Kettle, Tandoor, Philips..."
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val.trim().toLowerCase() === '/admin') {
+                    window.location.hash = '#/admin';
+                    return;
+                  }
+                  setSearchQuery(val);
+                }}
                 style={{ paddingLeft: '36px' }}
               />
               <Search

@@ -182,6 +182,21 @@ export default function Navbar() {
           </Link>
         </div>
       </div>
+
+      {/* Mobile Top Search Bar (visible <= 768px) */}
+      <form className="mobile-top-search" onSubmit={handleSearchSubmit}>
+        <input
+          type="search"
+          className="form-control"
+          placeholder="Search kettles, tandoor, microwave..."
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label="Mobile top search"
+        />
+        <button type="submit" className="btn btn-secondary btn-sm" aria-label="Search">
+          <Search size={16} />
+        </button>
+      </form>
     </header>
   );
 }

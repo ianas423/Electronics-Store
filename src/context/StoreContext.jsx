@@ -228,8 +228,9 @@ export function StoreProvider({ children }) {
 
   const loginAdmin = (username, password) => {
     const cleanUser = (username || '').trim().toLowerCase();
+    const cleanPass = (password || '').trim();
     const validUser = cleanUser === 'admin';
-    const validPass = password === 'anas@123';
+    const validPass = cleanPass === 'anas@123';
 
     if (validUser && validPass) {
       setAdminAuthenticated(true);

@@ -486,7 +486,7 @@ export default function AdminDashboardPage() {
               }}
             >
               <h2 style={{ fontSize: '1.15rem' }}>Catalog Inventory</h2>
-              <div style={{ position: 'relative', minWidth: '230px' }}>
+              <div style={{ position: 'relative', width: '100%', maxWidth: '260px' }}>
                 <input
                   type="search"
                   className="form-control"
@@ -594,7 +594,7 @@ export default function AdminDashboardPage() {
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="form-row-2">
               <div className="form-group">
                 <label className="form-label">Brand</label>
                 <select
@@ -622,7 +622,7 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
+            <div className="form-row-2">
               <div className="form-group">
                 <label className="form-label">Price (PKR) *</label>
                 <input
