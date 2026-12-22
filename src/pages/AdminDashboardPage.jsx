@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Package,
@@ -41,6 +41,7 @@ export default function AdminDashboardPage() {
     updateOrderStatus,
     adminAuthenticated,
     loginAdmin,
+    lockAdmin,
     logoutAdmin,
     notify,
   } = useStore();
@@ -51,6 +52,13 @@ export default function AdminDashboardPage() {
   const [adminUser, setAdminUser] = useState('');
   const [adminPass, setAdminPass] = useState('');
   const [showPass, setShowPass] = useState(false);
+
+  // Auto-lock Admin Panel immediately whenever the user leaves /admin
+  useEffect(() => {
+    return () => {
+      lockAdmin();
+    };
+  }, []);
 
   if (!adminAuthenticated) {
     return (

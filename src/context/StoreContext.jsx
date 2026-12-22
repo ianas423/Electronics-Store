@@ -8,7 +8,6 @@ const CART_KEY = 'alsyed_cart_v1';
 const WISHLIST_KEY = 'alsyed_wishlist_v1';
 const ORDERS_KEY = 'alsyed_orders_v1';
 const USER_KEY = 'alsyed_user_v1';
-const ADMIN_AUTH_KEY = 'alsyed_admin_auth_v1';
 
 export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() => {
@@ -71,9 +70,7 @@ export function StoreProvider({ children }) {
     }
   });
 
-  const [adminAuthenticated, setAdminAuthenticated] = useState(() => {
-    return sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
-  });
+  const [adminAuthenticated, setAdminAuthenticated] = useState(false);
 
   const [toasts, setToasts] = useState([]);
   const [quickViewProduct, setQuickViewProduct] = useState(null);
@@ -230,7 +227,6 @@ export function StoreProvider({ children }) {
     const validPass = password === 'anas@123';
 
     if (validUser && validPass) {
-      sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
       setAdminAuthenticated(true);
       notify('Admin login successful. Welcome to Catalog Manager!', 'success');
       return true;
@@ -239,8 +235,11 @@ export function StoreProvider({ children }) {
     return false;
   };
 
+  const lockAdmin = () => {
+    setAdminAuthenticated(false);
+  };
+
   const logoutAdmin = () => {
-    sessionStorage.removeItem(ADMIN_AUTH_KEY);
     setAdminAuthenticated(false);
     notify('Locked Admin Panel & signed out.', 'success');
   };
@@ -266,6 +265,7 @@ export function StoreProvider({ children }) {
         user,
         adminAuthenticated,
         loginAdmin,
+        lockAdmin,
         logoutAdmin,
         toasts,
         quickViewProduct,
