@@ -112,7 +112,7 @@ export default function HomePage() {
             }}
           >
             <img
-              src="/images/image_1.png"
+              src="images/image_1.png"
               alt="Al_syed Electronics Home & Kitchen Appliances Showcase"
               style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
             />

@@ -56,7 +56,7 @@ export default function AboutPage() {
         </div>
 
         <div style={{ borderRadius: 'var(--radius-md)', overflow: 'hidden', border: '1px solid var(--outline-variant)' }}>
-          <img src="/images/image_1.png" alt="Al_syed Electronics Showroom" />
+          <img src="images/image_1.png" alt="Al_syed Electronics Showroom" />
         </div>
       </div>
 
