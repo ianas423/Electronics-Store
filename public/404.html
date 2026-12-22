@@ -6,12 +6,13 @@
     <script>
       (function () {
         var path = window.location.pathname;
-        var repoBase = '/Electronics-Store';
-        var route = path.indexOf(repoBase) === 0 ? path.slice(repoBase.length) : path;
+        var isGithubPages = window.location.hostname.indexOf('github.io') !== -1;
+        var repoBase = isGithubPages && path.indexOf('/Electronics-Store') === 0 ? '/Electronics-Store' : '';
+        var route = repoBase ? path.slice(repoBase.length) : path;
         if (!route || route === '/') {
-          window.location.replace(repoBase + '/');
+          window.location.replace((repoBase || '') + '/');
         } else {
-          window.location.replace(repoBase + '/#' + route + window.location.search);
+          window.location.replace((repoBase || '') + '/#' + route + window.location.search);
         }
       })();
     </script>
