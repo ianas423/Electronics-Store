@@ -14,6 +14,8 @@ import {
   Eye,
   EyeOff,
   LogOut,
+  UploadCloud,
+  X,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { CATEGORIES, BRANDS, formatPKR } from '../data/products';
@@ -26,10 +28,35 @@ const EMPTY_FORM = {
   price: '',
   oldPrice: '',
   stockCount: '15',
-  image: 'images/image_2.png',
+  image: 'images/products/kettle_front.jpg',
+  gallery: ['images/products/kettle_front.jpg'],
   shortDesc: '',
   inStock: true,
 };
+
+function compressImageToDataUrl(file, maxWidth = 720, quality = 0.82) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function AdminDashboardPage() {
   const {
@@ -186,6 +213,10 @@ export default function AdminDashboardPage() {
   );
 
   const startEdit = (product) => {
+    const prodGallery =
+      Array.isArray(product.gallery) && product.gallery.length > 0
+        ? product.gallery
+        : [product.image];
     setForm({
       id: product.id,
       name: product.name,
@@ -194,7 +225,8 @@ export default function AdminDashboardPage() {
       price: String(product.price),
       oldPrice: String(product.oldPrice || ''),
       stockCount: String(product.stockCount ?? 10),
-      image: product.image,
+      image: prodGallery[0],
+      gallery: prodGallery,
       shortDesc: product.shortDesc || '',
       inStock: product.inStock,
     });
@@ -202,6 +234,50 @@ export default function AdminDashboardPage() {
   };
 
   const resetForm = () => setForm(EMPTY_FORM);
+
+  const handleImageUpload = async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    try {
+      const compressed = await Promise.all(files.map((f) => compressImageToDataUrl(f)));
+      setForm((prev) => {
+        const merged = [...(prev.gallery || []), ...compressed].slice(0, 5);
+        return {
+          ...prev,
+          image: merged[0],
+          gallery: merged,
+        };
+      });
+      notify(`Uploaded ${compressed.length} photo(s) successfully!`, 'success');
+    } catch {
+      notify('Could not read one of the selected image files.', 'error');
+    }
+    e.target.value = '';
+  };
+
+  const removeGalleryImage = (idx) => {
+    setForm((prev) => {
+      const next = (prev.gallery || []).filter((_, i) => i !== idx);
+      return {
+        ...prev,
+        gallery: next,
+        image: next[0] || '',
+      };
+    });
+  };
+
+  const setAsMainImage = (idx) => {
+    setForm((prev) => {
+      const list = [...(prev.gallery || [])];
+      const [chosen] = list.splice(idx, 1);
+      const next = [chosen, ...list];
+      return {
+        ...prev,
+        gallery: next,
+        image: chosen,
+      };
+    });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -218,6 +294,11 @@ export default function AdminDashboardPage() {
         ? Math.round(((oldPriceNum - priceNum) / oldPriceNum) * 100)
         : 0;
 
+    const finalGallery =
+      form.gallery && form.gallery.length > 0
+        ? form.gallery
+        : [form.image || 'images/products/kettle_front.jpg'];
+
     const payload = {
       name: form.name.trim(),
       brand: form.brand,
@@ -228,7 +309,8 @@ export default function AdminDashboardPage() {
       discount,
       stockCount: Number(form.stockCount) || 0,
       inStock: form.inStock && Number(form.stockCount) > 0,
-      image: form.image,
+      image: finalGallery[0],
+      gallery: finalGallery,
       shortDesc: form.shortDesc.trim() || `Original ${form.brand} ${form.name.trim()} with official warranty.`,
     };
 
@@ -564,33 +646,118 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-              <div className="form-group">
-                <label className="form-label">Stock Count</label>
-                <input
-                  type="number"
-                  className="form-control"
-                  value={form.stockCount}
-                  onChange={(e) => setForm({ ...form, stockCount: e.target.value })}
-                />
-              </div>
+            <div className="form-group">
+              <label className="form-label">Stock Count</label>
+              <input
+                type="number"
+                className="form-control"
+                value={form.stockCount}
+                onChange={(e) => setForm({ ...form, stockCount: e.target.value })}
+              />
+            </div>
 
-              <div className="form-group">
-                <label className="form-label">Image</label>
-                <select
-                  className="form-control"
-                  value={form.image}
-                  onChange={(e) => setForm({ ...form, image: e.target.value })}
+            {/* Real Multi-Image Uploader */}
+            <div className="form-group">
+              <label className="form-label">Product Images (Upload up to 5 photos)</label>
+              <label
+                style={{
+                  border: '2px dashed var(--outline-variant)',
+                  borderRadius: 'var(--radius-md)',
+                  padding: '18px 14px',
+                  background: 'var(--surface-low)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  gap: '6px',
+                  cursor: 'pointer',
+                  textAlign: 'center',
+                }}
+              >
+                <UploadCloud size={26} color="var(--secondary)" />
+                <span style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--primary)' }}>
+                  Click to Upload Product Photos
+                </span>
+                <span style={{ fontSize: '0.75rem', color: 'var(--on-surface-variant)' }}>
+                  JPG, PNG, WEBP &bull; Multiple selection supported ({(form.gallery || []).length}/5)
+                </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onChange={handleImageUpload}
+                  style={{ display: 'none' }}
+                />
+              </label>
+
+              {form.gallery && form.gallery.length > 0 && (
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(5, 1fr)',
+                    gap: '8px',
+                    marginTop: '10px',
+                  }}
                 >
-                  <option value="images/image_2.png">Kettle Showcase</option>
-                  <option value="images/image_3.png">Electric Tandoor</option>
-                  <option value="images/image_4.png">Hair Dryer / Care</option>
-                  <option value="images/image_5.png">Microwave Oven</option>
-                  <option value="images/image_6.png">Kitchen Appliance</option>
-                  <option value="images/image_7.png">Home Appliance</option>
-                  <option value="images/image_8.png">Voltage Protector</option>
-                </select>
-              </div>
+                  {form.gallery.map((imgSrc, idx) => (
+                    <div
+                      key={idx}
+                      style={{
+                        position: 'relative',
+                        aspectRatio: '1 / 1',
+                        borderRadius: '8px',
+                        overflow: 'hidden',
+                        border: idx === 0 ? '2px solid var(--secondary)' : '1px solid var(--outline-variant)',
+                      }}
+                    >
+                      <img
+                        src={imgSrc}
+                        alt={`Preview ${idx + 1}`}
+                        onClick={() => setAsMainImage(idx)}
+                        title={idx === 0 ? 'Main photo' : 'Click to set as main photo'}
+                        style={{ width: '100%', height: '100%', objectFit: 'cover', cursor: 'pointer' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => removeGalleryImage(idx)}
+                        title="Remove image"
+                        style={{
+                          position: 'absolute',
+                          top: '2px',
+                          right: '2px',
+                          width: '18px',
+                          height: '18px',
+                          borderRadius: '50%',
+                          background: 'rgba(0,0,0,0.72)',
+                          color: '#FFFFFF',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <X size={11} />
+                      </button>
+                      {idx === 0 && (
+                        <span
+                          style={{
+                            position: 'absolute',
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            background: 'var(--secondary)',
+                            color: '#FFFFFF',
+                            fontSize: '0.62rem',
+                            fontWeight: 700,
+                            textAlign: 'center',
+                            padding: '1px 0',
+                          }}
+                        >
+                          MAIN
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="form-group">

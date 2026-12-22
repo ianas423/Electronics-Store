@@ -16,7 +16,8 @@ import {
   Clock,
   Award,
 } from 'lucide-react';
-import { CATEGORIES, BRANDS, PRODUCTS } from '../data/products';
+import { CATEGORIES, BRANDS } from '../data/products';
+import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 
 const ICON_MAP = {
@@ -31,9 +32,10 @@ const ICON_MAP = {
 };
 
 export default function HomePage() {
-  const deals = PRODUCTS.filter((p) => p.featuredDeal).slice(0, 4);
-  const bestSellers = PRODUCTS.filter((p) => p.bestSeller).slice(0, 4);
-  const newArrivals = PRODUCTS.filter((p) => p.newArrival).slice(0, 4);
+  const { products } = useStore();
+  const deals = products.filter((p) => p.featuredDeal).slice(0, 4);
+  const bestSellers = products.filter((p) => p.bestSeller).slice(0, 4);
+  const newArrivals = products.filter((p) => p.newArrival).slice(0, 4);
 
   return (
     <div>

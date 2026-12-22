@@ -1,10 +1,12 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, Search, RotateCcw, Star } from 'lucide-react';
-import { CATEGORIES, BRANDS, PRODUCTS, formatPKR } from '../data/products';
+import { CATEGORIES, BRANDS, formatPKR } from '../data/products';
+import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 
 export default function ShopPage() {
+  const { products } = useStore();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
@@ -36,7 +38,7 @@ export default function ShopPage() {
   };
 
   const filteredProducts = useMemo(() => {
-    let list = [...PRODUCTS];
+    let list = [...products];
 
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
@@ -91,7 +93,7 @@ export default function ShopPage() {
     }
 
     return list;
-  }, [searchQuery, selectedCategory, selectedBrand, maxPrice, minRating, inStockOnly, sortBy, specialFilter]);
+  }, [products, searchQuery, selectedCategory, selectedBrand, maxPrice, minRating, inStockOnly, sortBy, specialFilter]);
 
   return (
     <div className="container" style={{ paddingTop: '36px' }}>

@@ -108,13 +108,18 @@ export function StoreProvider({ children }) {
 
   // Admin Product CRUD
   const addProduct = (productData) => {
+    const galleryList =
+      Array.isArray(productData.gallery) && productData.gallery.length > 0
+        ? productData.gallery
+        : [productData.image];
     const newProd = {
       ...productData,
       id: productData.id || `prod-${Date.now()}`,
       sku: productData.sku || `AS-${Math.floor(1000 + Math.random() * 9000)}`,
       rating: 4.8,
       reviewsCount: 0,
-      gallery: [productData.image],
+      image: galleryList[0],
+      gallery: galleryList,
       specs: productData.specs || { Warranty: '1 Year Official Warranty' },
       reviews: [],
     };

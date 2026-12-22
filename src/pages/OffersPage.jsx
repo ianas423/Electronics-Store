@@ -1,12 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Flame, Tag, Award } from 'lucide-react';
-import { PRODUCTS, BRANDS } from '../data/products';
+import { BRANDS } from '../data/products';
+import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 
 export default function OffersPage() {
-  const discounted = PRODUCTS.filter((p) => p.discount >= 15);
-  const allDeals = PRODUCTS.filter((p) => p.featuredDeal);
+  const { products } = useStore();
+  const discounted = products.filter((p) => p.discount >= 15);
+  const allDeals = products.filter((p) => p.featuredDeal);
 
   return (
     <div className="container" style={{ paddingTop: '32px' }}>

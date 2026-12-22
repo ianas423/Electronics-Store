@@ -13,16 +13,16 @@ import {
   ChevronRight,
   ChevronLeft,
 } from 'lucide-react';
-import { PRODUCTS, formatPKR } from '../data/products';
+import { formatPKR } from '../data/products';
 import { useStore } from '../context/StoreContext';
 import ProductCard from '../components/ProductCard';
 
 export default function ProductDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { addToCart, toggleWishlist, wishlist, notify } = useStore();
+  const { products, addToCart, toggleWishlist, wishlist, notify } = useStore();
 
-  const product = PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
+  const product = products.find((p) => p.id === id) || products[0];
   const galleryList = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
   const [selectedIndex, setSelectedIndex] = useState(0);
   const selectedImage = galleryList[selectedIndex] || product.image;
@@ -39,7 +39,7 @@ export default function ProductDetailsPage() {
   const [reviewRating, setReviewRating] = useState(5);
 
   const isWished = wishlist.includes(product.id);
-  const related = PRODUCTS.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4);
+  const related = products.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, 4);
 
   const handleBuyNow = () => {
     addToCart(product, qty);
