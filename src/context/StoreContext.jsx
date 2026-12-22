@@ -1,14 +1,24 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { PRODUCTS } from '../data/products';
+import { PRODUCTS as INITIAL_PRODUCTS } from '../data/products';
 
 const StoreContext = createContext(null);
 
+const PRODUCTS_KEY = 'alsyed_products_v1';
 const CART_KEY = 'alsyed_cart_v1';
 const WISHLIST_KEY = 'alsyed_wishlist_v1';
 const ORDERS_KEY = 'alsyed_orders_v1';
 const USER_KEY = 'alsyed_user_v1';
 
 export function StoreProvider({ children }) {
+  const [products, setProducts] = useState(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PRODUCTS_KEY));
+      return Array.isArray(saved) && saved.length > 0 ? saved : INITIAL_PRODUCTS;
+    } catch {
+      return INITIAL_PRODUCTS;
+    }
+  });
+
   const [cart, setCart] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem(CART_KEY)) || [];
@@ -27,24 +37,26 @@ export function StoreProvider({ children }) {
 
   const [orders, setOrders] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem(ORDERS_KEY)) || [
-        {
-          id: 'ORD-2026-841',
-          date: '2026-12-18',
-          status: 'Delivered',
-          paymentMethod: 'Cash on Delivery',
-          total: 17350,
-          items: [
-            { id: 'kenwood-kettle-18l', name: 'Kenwood Electric Kettle 1.8L', price: 5850, qty: 1 },
-            { id: 'starx-tandoor', name: 'Starx Electric Tandoor', price: 11500, qty: 1 },
-          ],
-          customer: {
-            fullName: 'Saad Mahmood',
-            city: 'Lahore',
-            phone: '0300-1234567',
+      return (
+        JSON.parse(localStorage.getItem(ORDERS_KEY)) || [
+          {
+            id: 'ORD-2026-841',
+            date: '2026-12-18',
+            status: 'Delivered',
+            paymentMethod: 'Cash on Delivery',
+            total: 17350,
+            items: [
+              { id: 'kenwood-kettle-18l', name: 'Kenwood Electric Kettle 1.8L', price: 5850, qty: 1 },
+              { id: 'starx-tandoor', name: 'Starx Electric Tandoor', price: 11500, qty: 1 },
+            ],
+            customer: {
+              fullName: 'Saad Mahmood',
+              city: 'Lahore',
+              phone: '0300-1234567',
+            },
           },
-        },
-      ];
+        ]
+      );
     } catch {
       return [];
     }
@@ -62,6 +74,10 @@ export function StoreProvider({ children }) {
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+  }, [products]);
 
   useEffect(() => {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -86,6 +102,42 @@ export function StoreProvider({ children }) {
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, 3200);
+  };
+
+  // Admin Product CRUD
+  const addProduct = (productData) => {
+    const newProd = {
+      ...productData,
+      id: productData.id || `prod-${Date.now()}`,
+      sku: productData.sku || `AS-${Math.floor(1000 + Math.random() * 9000)}`,
+      rating: 4.8,
+      reviewsCount: 0,
+      gallery: [productData.image],
+      specs: productData.specs || { Warranty: '1 Year Official Warranty' },
+      reviews: [],
+    };
+    setProducts((prev) => [newProd, ...prev]);
+    notify(`Added "${newProd.name}" to catalog.`, 'success');
+    return newProd;
+  };
+
+  const updateProduct = (id, updatedFields) => {
+    setProducts((prev) =>
+      prev.map((p) => (p.id === id ? { ...p, ...updatedFields } : p))
+    );
+    notify('Product updated successfully.', 'success');
+  };
+
+  const deleteProduct = (id) => {
+    setProducts((prev) => prev.filter((p) => p.id !== id));
+    notify('Product deleted from catalog.', 'success');
+  };
+
+  const updateOrderStatus = (orderId, newStatus) => {
+    setOrders((prev) =>
+      prev.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o))
+    );
+    notify(`Order ${orderId} marked as ${newStatus}.`, 'success');
   };
 
   const addToCart = (product, qty = 1) => {
@@ -169,12 +221,16 @@ export function StoreProvider({ children }) {
 
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const cartSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const wishlistProducts = PRODUCTS.filter((p) => wishlist.includes(p.id));
+  const wishlistProducts = products.filter((p) => wishlist.includes(p.id));
 
   return (
     <StoreContext.Provider
       value={{
-        products: PRODUCTS,
+        products,
+        addProduct,
+        updateProduct,
+        deleteProduct,
+        updateOrderStatus,
         cart,
         cartCount,
         cartSubtotal,

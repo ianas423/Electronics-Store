@@ -19,6 +19,7 @@ import ContactPage from './pages/ContactPage';
 import WishlistPage from './pages/WishlistPage';
 import OrdersPage from './pages/OrdersPage';
 import AccountPage from './pages/AccountPage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -52,6 +53,7 @@ export default function App() {
                   <Route path="/wishlist" element={<WishlistPage />} />
                   <Route path="/orders" element={<OrdersPage />} />
                   <Route path="/account" element={<AccountPage />} />
+                  <Route path="/admin" element={<AdminDashboardPage />} />
                 </Routes>
               </main>
               <Footer />

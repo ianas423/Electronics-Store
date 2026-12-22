@@ -12,6 +12,7 @@ import {
   Headphones,
   ChevronLeft,
   ChevronRight,
+  Shield,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
@@ -37,6 +38,7 @@ export default function Sidebar() {
     { to: '/wishlist', label: 'Wishlist', icon: Heart, badge: wishlist.length || null },
     { to: '/orders', label: 'My Orders', icon: Package, badge: orders.length || null },
     { to: '/contact', label: 'Contact & Support', icon: Headphones },
+    { to: '/admin', label: 'Admin Panel', icon: Shield },
   ];
 
   return (
