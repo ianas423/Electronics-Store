@@ -979,6 +979,12 @@ img {
   display: none;
 }
 
+.mobile-drawer-search {
+  display: none;
+  padding: 12px 12px 4px;
+  gap: 8px;
+}
+
 .sidebar-mobile-backdrop {
   display: none;
 }
@@ -1052,6 +1058,10 @@ img {
 
   .header-search-wrap {
     display: none;
+  }
+
+  .mobile-drawer-search {
+    display: flex;
   }
 
   .categories-grid {

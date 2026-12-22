@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { NavLink, Link, useNavigate } from 'react-router-dom';
 import {
   Home,
   ShoppingBag,
@@ -12,6 +12,7 @@ import {
   Headphones,
   ChevronLeft,
   ChevronRight,
+  Search,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
@@ -25,7 +26,22 @@ export default function Sidebar() {
     setMobileMenuOpen,
   } = useStore();
 
+  const [mobileQuery, setMobileQuery] = useState('');
+  const navigate = useNavigate();
+
   const closeMobile = () => setMobileMenuOpen(false);
+
+  const handleMobileSearch = (e) => {
+    e.preventDefault();
+    const trimmed = mobileQuery.trim();
+    closeMobile();
+    if (trimmed.toLowerCase() === '/admin') {
+      setMobileQuery('');
+      navigate('/admin');
+      return;
+    }
+    navigate(`/shop?q=${encodeURIComponent(trimmed)}`);
+  };
 
   const navItems = [
     { to: '/', label: 'Dashboard / Home', icon: Home, end: true },
@@ -65,6 +81,20 @@ export default function Sidebar() {
             {sidebarCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
           </button>
         </div>
+
+        <form className="mobile-drawer-search" onSubmit={handleMobileSearch}>
+          <input
+            type="search"
+            className="form-control"
+            placeholder="Search products..."
+            value={mobileQuery}
+            onChange={(e) => setMobileQuery(e.target.value)}
+            aria-label="Mobile search"
+          />
+          <button type="submit" className="btn btn-primary btn-sm" aria-label="Search">
+            <Search size={16} />
+          </button>
+        </form>
 
         <nav className="sidebar-menu">
           {navItems.map((item) => {
