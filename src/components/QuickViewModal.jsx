@@ -1,20 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { X, ShoppingCart, Star, ArrowRight, Plus, Minus } from 'lucide-react';
+import { X, ShoppingCart, Star, ArrowRight, Plus, Minus, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatPKR } from '../data/products';
 
 export default function QuickViewModal() {
   const { quickViewProduct, setQuickViewProduct, addToCart } = useStore();
   const [qty, setQty] = useState(1);
+  const [imgIdx, setImgIdx] = useState(0);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    setImgIdx(0);
+    setQty(1);
+  }, [quickViewProduct]);
 
   if (!quickViewProduct) return null;
 
   const p = quickViewProduct;
+  const gallery = p.gallery && p.gallery.length > 0 ? p.gallery : [p.image];
+  const currentImg = gallery[imgIdx] || p.image;
 
   const close = () => {
     setQty(1);
+    setImgIdx(0);
     setQuickViewProduct(null);
   };
 
@@ -44,15 +53,83 @@ export default function QuickViewModal() {
             padding: '24px',
           }}
         >
-          <div
-            style={{
-              background: 'var(--surface-low)',
-              borderRadius: 'var(--radius-md)',
-              overflow: 'hidden',
-              border: '1px solid var(--outline-variant)',
-            }}
-          >
-            <img src={p.image} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <div>
+            <div
+              style={{
+                position: 'relative',
+                background: 'var(--surface-low)',
+                borderRadius: 'var(--radius-md)',
+                overflow: 'hidden',
+                border: '1px solid var(--outline-variant)',
+                aspectRatio: '4 / 3',
+              }}
+            >
+              <img src={currentImg} alt={p.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              {gallery.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous image"
+                    onClick={() => setImgIdx((i) => (i - 1 + gallery.length) % gallery.length)}
+                    style={{
+                      position: 'absolute',
+                      left: '8px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '50%',
+                      background: 'rgba(255,255,255,0.9)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <ChevronLeft size={16} />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next image"
+                    onClick={() => setImgIdx((i) => (i + 1) % gallery.length)}
+                    style={{
+                      position: 'absolute',
+                      right: '8px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      width: '32px',
+                      height: '32px',
+                      borderRadius: '50%',
+                      background: 'rgba(255,255,255,0.9)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {gallery.length > 1 && (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: '8px', marginTop: '10px' }}>
+                {gallery.map((g, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setImgIdx(idx)}
+                    style={{
+                      aspectRatio: '4 / 3',
+                      borderRadius: '6px',
+                      overflow: 'hidden',
+                      border: idx === imgIdx ? '2px solid var(--secondary)' : '1px solid var(--outline-variant)',
+                    }}
+                  >
+                    <img src={g} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

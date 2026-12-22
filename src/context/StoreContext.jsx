@@ -3,7 +3,7 @@ import { PRODUCTS as INITIAL_PRODUCTS } from '../data/products';
 
 const StoreContext = createContext(null);
 
-const PRODUCTS_KEY = 'alsyed_products_v1';
+const PRODUCTS_KEY = 'alsyed_products_v2';
 const CART_KEY = 'alsyed_cart_v1';
 const WISHLIST_KEY = 'alsyed_wishlist_v1';
 const ORDERS_KEY = 'alsyed_orders_v1';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ShoppingCart,
@@ -11,6 +11,7 @@ import {
   Zap,
   MessageCircle,
   ChevronRight,
+  ChevronLeft,
 } from 'lucide-react';
 import { PRODUCTS, formatPKR } from '../data/products';
 import { useStore } from '../context/StoreContext';
@@ -22,8 +23,16 @@ export default function ProductDetailsPage() {
   const { addToCart, toggleWishlist, wishlist, notify } = useStore();
 
   const product = PRODUCTS.find((p) => p.id === id) || PRODUCTS[0];
-  const [selectedImage, setSelectedImage] = useState(product.gallery[0] || product.image);
+  const galleryList = product.gallery && product.gallery.length > 0 ? product.gallery : [product.image];
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedImage = galleryList[selectedIndex] || product.image;
   const [qty, setQty] = useState(1);
+
+  useEffect(() => {
+    setSelectedIndex(0);
+    setQty(1);
+    setLocalReviews(product.reviews || []);
+  }, [id]);
   const [localReviews, setLocalReviews] = useState(product.reviews || []);
   const [reviewName, setReviewName] = useState('');
   const [reviewText, setReviewText] = useState('');
@@ -101,6 +110,7 @@ export default function ProductDetailsPage() {
         <div>
           <div
             style={{
+              position: 'relative',
               background: 'var(--surface-low)',
               borderRadius: 'var(--radius-md)',
               overflow: 'hidden',
@@ -110,29 +120,108 @@ export default function ProductDetailsPage() {
           >
             <img
               src={selectedImage}
-              alt={product.name}
+              alt={`${product.name} — view ${selectedIndex + 1}`}
               style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             />
+
+            {galleryList.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label="Previous image"
+                  onClick={() =>
+                    setSelectedIndex((prev) => (prev - 1 + galleryList.length) % galleryList.length)
+                  }
+                  style={{
+                    position: 'absolute',
+                    left: '12px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: 'var(--radius-full)',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    color: 'var(--primary)',
+                    border: '1px solid var(--outline-variant)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: 'var(--shadow-sm)',
+                  }}
+                >
+                  <ChevronLeft size={18} />
+                </button>
+
+                <button
+                  type="button"
+                  aria-label="Next image"
+                  onClick={() => setSelectedIndex((prev) => (prev + 1) % galleryList.length)}
+                  style={{
+                    position: 'absolute',
+                    right: '12px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    width: '38px',
+                    height: '38px',
+                    borderRadius: 'var(--radius-full)',
+                    background: 'rgba(255, 255, 255, 0.92)',
+                    color: 'var(--primary)',
+                    border: '1px solid var(--outline-variant)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    boxShadow: 'var(--shadow-sm)',
+                  }}
+                >
+                  <ChevronRight size={18} />
+                </button>
+
+                <span
+                  className="mono"
+                  style={{
+                    position: 'absolute',
+                    bottom: '12px',
+                    right: '12px',
+                    background: 'rgba(0, 15, 42, 0.78)',
+                    color: '#FFFFFF',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                    padding: '4px 10px',
+                    borderRadius: 'var(--radius-full)',
+                  }}
+                >
+                  {selectedIndex + 1} / {galleryList.length}
+                </span>
+              </>
+            )}
           </div>
 
-          <div style={{ display: 'flex', gap: '10px', marginTop: '12px', flexWrap: 'wrap' }}>
-            {product.gallery.map((imgUrl, idx) => (
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(5, 1fr)',
+              gap: '10px',
+              marginTop: '12px',
+            }}
+          >
+            {galleryList.map((imgUrl, idx) => (
               <button
                 key={idx}
                 type="button"
-                onClick={() => setSelectedImage(imgUrl)}
+                onClick={() => setSelectedIndex(idx)}
                 style={{
-                  width: '72px',
-                  height: '58px',
+                  aspectRatio: '4 / 3',
                   borderRadius: 'var(--radius-default)',
                   overflow: 'hidden',
                   border:
-                    selectedImage === imgUrl
-                      ? '2px solid var(--secondary)'
+                    selectedIndex === idx
+                      ? '2.5px solid var(--secondary)'
                       : '1px solid var(--outline-variant)',
+                  opacity: selectedIndex === idx ? 1 : 0.75,
+                  transition: 'all var(--ease-state)',
                 }}
               >
-                <img src={imgUrl} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={imgUrl} alt={`${product.name} thumbnail ${idx + 1}`} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </button>
             ))}
           </div>
