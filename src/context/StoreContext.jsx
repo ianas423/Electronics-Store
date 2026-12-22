@@ -8,6 +8,7 @@ const CART_KEY = 'alsyed_cart_v1';
 const WISHLIST_KEY = 'alsyed_wishlist_v1';
 const ORDERS_KEY = 'alsyed_orders_v1';
 const USER_KEY = 'alsyed_user_v1';
+const ADMIN_AUTH_KEY = 'alsyed_admin_auth_v1';
 
 export function StoreProvider({ children }) {
   const [products, setProducts] = useState(() => {
@@ -68,6 +69,10 @@ export function StoreProvider({ children }) {
     } catch {
       return null;
     }
+  });
+
+  const [adminAuthenticated, setAdminAuthenticated] = useState(() => {
+    return sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
   });
 
   const [toasts, setToasts] = useState([]);
@@ -219,6 +224,27 @@ export function StoreProvider({ children }) {
     notify('Signed out of your account.', 'success');
   };
 
+  const loginAdmin = (username, password) => {
+    const cleanUser = (username || '').trim().toLowerCase();
+    const validUser = cleanUser === 'admin' || cleanUser === 'admin@alsyedelectronics.pk';
+    const validPass = password === 'Alsyed@2026';
+
+    if (validUser && validPass) {
+      sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+      setAdminAuthenticated(true);
+      notify('Admin login successful. Welcome to Catalog Manager!', 'success');
+      return true;
+    }
+    notify('Incorrect admin username or password.', 'error');
+    return false;
+  };
+
+  const logoutAdmin = () => {
+    sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    setAdminAuthenticated(false);
+    notify('Locked Admin Panel & signed out.', 'success');
+  };
+
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const cartSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const wishlistProducts = products.filter((p) => wishlist.includes(p.id));
@@ -238,6 +264,9 @@ export function StoreProvider({ children }) {
         wishlistProducts,
         orders,
         user,
+        adminAuthenticated,
+        loginAdmin,
+        logoutAdmin,
         toasts,
         quickViewProduct,
         setQuickViewProduct,

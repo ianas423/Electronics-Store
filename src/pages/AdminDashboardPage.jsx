@@ -10,6 +10,10 @@ import {
   Edit3,
   Trash2,
   Store,
+  Lock,
+  Eye,
+  EyeOff,
+  LogOut,
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { CATEGORIES, BRANDS, formatPKR } from '../data/products';
@@ -35,12 +39,110 @@ export default function AdminDashboardPage() {
     deleteProduct,
     orders,
     updateOrderStatus,
+    adminAuthenticated,
+    loginAdmin,
+    logoutAdmin,
     notify,
   } = useStore();
 
   const [tab, setTab] = useState('catalog');
   const [search, setSearch] = useState('');
   const [form, setForm] = useState(EMPTY_FORM);
+  const [adminUser, setAdminUser] = useState('admin');
+  const [adminPass, setAdminPass] = useState('');
+  const [showPass, setShowPass] = useState(false);
+
+  if (!adminAuthenticated) {
+    return (
+      <div className="container" style={{ paddingTop: '56px', paddingBottom: '48px' }}>
+        <div
+          style={{
+            maxWidth: '440px',
+            margin: '0 auto',
+            background: 'var(--surface-lowest)',
+            border: '1px solid var(--outline-variant)',
+            borderRadius: 'var(--radius-lg)',
+            padding: '32px',
+            boxShadow: 'var(--shadow-md)',
+          }}
+        >
+          <div style={{ textAlign: 'center', marginBottom: '22px' }}>
+            <div
+              style={{
+                width: '54px',
+                height: '54px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--primary)',
+                color: '#FFFFFF',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginBottom: '12px',
+              }}
+            >
+              <Lock size={24} />
+            </div>
+            <h1 style={{ fontSize: '1.55rem', marginBottom: '6px' }}>Admin Panel Login</h1>
+            <p style={{ fontSize: '0.88rem', color: 'var(--on-surface-variant)' }}>
+              Enter your Al_syed Electronics administrator credentials to manage products &amp; orders.
+            </p>
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              loginAdmin(adminUser, adminPass);
+            }}
+          >
+            <div className="form-group">
+              <label className="form-label">Admin Username / Email</label>
+              <input
+                type="text"
+                className="form-control"
+                value={adminUser}
+                onChange={(e) => setAdminUser(e.target.value)}
+                placeholder="admin or admin@alsyedelectronics.pk"
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label">Admin Password</label>
+              <div style={{ position: 'relative' }}>
+                <input
+                  type={showPass ? 'text' : 'password'}
+                  className="form-control"
+                  value={adminPass}
+                  onChange={(e) => setAdminPass(e.target.value)}
+                  placeholder="Enter admin password"
+                  style={{ paddingRight: '42px' }}
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass(!showPass)}
+                  aria-label="Toggle password visibility"
+                  style={{
+                    position: 'absolute',
+                    right: '12px',
+                    top: '50%',
+                    transform: 'translateY(-50%)',
+                    color: 'var(--on-surface-variant)',
+                  }}
+                >
+                  {showPass ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" className="btn btn-primary btn-block" style={{ marginTop: '8px' }}>
+              <Lock size={16} /> Unlock Admin Panel
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
 
   const inStockCount = products.filter((p) => p.inStock).length;
 
@@ -135,6 +237,14 @@ export default function AdminDashboardPage() {
             }}
           >
             <Plus size={15} /> Add New Product
+          </button>
+          <button
+            type="button"
+            className="btn btn-outline btn-sm"
+            style={{ color: 'var(--error)' }}
+            onClick={logoutAdmin}
+          >
+            <LogOut size={15} /> Lock / Logout
           </button>
         </div>
       </div>

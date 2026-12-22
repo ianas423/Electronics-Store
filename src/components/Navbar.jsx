@@ -51,8 +51,14 @@ export default function Navbar() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
+    const trimmed = query.trim();
     setShowSuggestions(false);
-    navigate(`/shop?q=${encodeURIComponent(query.trim())}`);
+    if (trimmed.toLowerCase() === '/admin') {
+      setQuery('');
+      navigate('/admin');
+      return;
+    }
+    navigate(`/shop?q=${encodeURIComponent(trimmed)}`);
   };
 
   return (
