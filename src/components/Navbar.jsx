@@ -104,7 +104,7 @@ export default function Navbar() {
             </button>
           </form>
 
-          {showSuggestions && query.trim().length > 0 && (
+          {showSuggestions && query.trim().length > 0 && query.trim().toLowerCase() !== '/admin' && (
             <div className="search-suggestions">
               {suggestions.length > 0 ? (
                 suggestions.map((item) => (

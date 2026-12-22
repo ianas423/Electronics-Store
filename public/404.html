@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — Al_syed Electronics</title>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var repoBase = '/Electronics-Store';
+        var route = path.indexOf(repoBase) === 0 ? path.slice(repoBase.length) : path;
+        if (!route || route === '/') {
+          window.location.replace(repoBase + '/');
+        } else {
+          window.location.replace(repoBase + '/#' + route + window.location.search);
+        }
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -52,6 +52,7 @@ export default function AdminDashboardPage() {
   const [adminUser, setAdminUser] = useState('');
   const [adminPass, setAdminPass] = useState('');
   const [showPass, setShowPass] = useState(false);
+  const [loginError, setLoginError] = useState('');
 
   // Auto-lock Admin Panel immediately whenever the user leaves /admin
   useEffect(() => {
@@ -99,7 +100,14 @@ export default function AdminDashboardPage() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              loginAdmin(adminUser, adminPass);
+              setLoginError('');
+              const ok = loginAdmin(adminUser, adminPass);
+              if (ok) {
+                setAdminUser('');
+                setAdminPass('');
+              } else {
+                setLoginError('Invalid username or password. Please try again.');
+              }
             }}
           >
             <div className="form-group">
@@ -142,6 +150,22 @@ export default function AdminDashboardPage() {
                 </button>
               </div>
             </div>
+
+            {loginError && (
+              <div
+                style={{
+                  background: 'var(--error-bg)',
+                  color: 'var(--error)',
+                  padding: '10px 12px',
+                  borderRadius: 'var(--radius-default)',
+                  fontSize: '0.84rem',
+                  fontWeight: 600,
+                  marginBottom: '12px',
+                }}
+              >
+                {loginError}
+              </div>
+            )}
 
             <button type="submit" className="btn btn-primary btn-block" style={{ marginTop: '8px' }}>
               <Lock size={16} /> Unlock Admin Panel
