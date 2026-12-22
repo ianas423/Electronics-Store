@@ -109,22 +109,14 @@ export default function CheckoutPage() {
     <div className="container" style={{ paddingTop: '32px' }}>
       <h1 style={{ fontSize: '1.85rem', marginBottom: '22px' }}>Checkout</h1>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '24px',
-          alignItems: 'start',
-        }}
-      >
+      <div className="checkout-layout">
         <form
           onSubmit={handleSubmit}
           style={{
-            gridColumn: 'span 2',
             background: 'var(--surface-lowest)',
             border: '1px solid var(--outline-variant)',
             borderRadius: 'var(--radius-md)',
-            padding: '24px',
+            padding: '26px',
           }}
         >
           <h3 style={{ fontSize: '1.15rem', marginBottom: '16px' }}>Customer &amp; Delivery Details</h3>
@@ -257,14 +249,7 @@ export default function CheckoutPage() {
         </form>
 
         {/* Order Summary */}
-        <aside
-          style={{
-            background: 'var(--surface-lowest)',
-            border: '1px solid var(--outline-variant)',
-            borderRadius: 'var(--radius-md)',
-            padding: '22px',
-          }}
-        >
+        <aside className="summary-card">
           <h3 style={{ fontSize: '1.15rem', marginBottom: '14px' }}>Order Summary</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '14px' }}>
             {cart.map((item) => (

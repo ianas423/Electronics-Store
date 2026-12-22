@@ -42,16 +42,9 @@ export default function CartPage() {
     <div className="container" style={{ paddingTop: '32px' }}>
       <h1 style={{ fontSize: '1.85rem', marginBottom: '22px' }}>Shopping Cart ({cart.length} items)</h1>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-          gap: '24px',
-          alignItems: 'start',
-        }}
-      >
+      <div className="cart-layout">
         {/* Cart Items */}
-        <div style={{ gridColumn: 'span 2', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
           {cart.map((item) => (
             <div
               key={item.id}
@@ -141,14 +134,7 @@ export default function CartPage() {
         </div>
 
         {/* Summary */}
-        <aside
-          style={{
-            background: 'var(--surface-lowest)',
-            border: '1px solid var(--outline-variant)',
-            borderRadius: 'var(--radius-md)',
-            padding: '22px',
-          }}
-        >
+        <aside className="summary-card">
           <h3 style={{ fontSize: '1.15rem', marginBottom: '16px' }}>Order Summary</h3>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.92rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>

@@ -94,26 +94,17 @@ export default function ShopPage() {
   }, [searchQuery, selectedCategory, selectedBrand, maxPrice, minRating, inStockOnly, sortBy, specialFilter]);
 
   return (
-    <div className="container" style={{ paddingTop: '32px' }}>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: '24px',
-          flexWrap: 'wrap',
-          gap: '16px',
-        }}
-      >
+    <div className="container" style={{ paddingTop: '36px' }}>
+      <div className="section-header" style={{ marginBottom: '28px' }}>
         <div>
-          <h1 style={{ fontSize: '1.9rem' }}>
+          <h1 className="section-title" style={{ fontSize: '1.9rem' }}>
             {specialFilter === 'best-sellers'
               ? 'Best Selling Electronics'
               : specialFilter === 'new-arrivals'
               ? 'New Arrivals'
               : 'All Electronics Products'}
           </h1>
-          <p style={{ color: 'var(--on-surface-variant)', fontSize: '0.92rem' }}>
+          <p className="section-subtitle">
             Showing <strong>{filteredProducts.length}</strong> genuine appliances
           </p>
         </div>
@@ -138,32 +129,16 @@ export default function ShopPage() {
         </div>
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-          gap: '24px',
-          alignItems: 'start',
-        }}
-      >
+      <div className="shop-layout">
         {/* Filter Sidebar */}
-        <aside
-          style={{
-            background: 'var(--surface-lowest)',
-            border: '1px solid var(--outline-variant)',
-            borderRadius: 'var(--radius-md)',
-            padding: '20px',
-            maxWidth: '300px',
-            width: '100%',
-          }}
-        >
+        <aside className="filter-sidebar-card">
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              paddingBottom: '12px',
-              marginBottom: '16px',
+              paddingBottom: '14px',
+              marginBottom: '18px',
               borderBottom: '1px solid var(--surface-low)',
             }}
           >
@@ -179,7 +154,6 @@ export default function ShopPage() {
             </button>
           </div>
 
-          {/* Search */}
           <div className="form-group">
             <label className="form-label">Search Products</label>
             <div style={{ position: 'relative' }}>
@@ -189,16 +163,15 @@ export default function ShopPage() {
                 placeholder="Kettle, Tandoor, Philips..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                style={{ paddingLeft: '34px' }}
+                style={{ paddingLeft: '36px' }}
               />
               <Search
                 size={15}
-                style={{ position: 'absolute', left: '11px', top: '50%', transform: 'translateY(-50%)', color: 'var(--outline)' }}
+                style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--outline)' }}
               />
             </div>
           </div>
 
-          {/* Category Filter */}
           <div className="form-group">
             <label className="form-label">Category</label>
             <select
@@ -215,7 +188,6 @@ export default function ShopPage() {
             </select>
           </div>
 
-          {/* Brand Filter */}
           <div className="form-group">
             <label className="form-label">Brand</label>
             <select
@@ -232,7 +204,6 @@ export default function ShopPage() {
             </select>
           </div>
 
-          {/* Price Range */}
           <div className="form-group">
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 600 }}>
               <span>Max Price</span>
@@ -249,10 +220,9 @@ export default function ShopPage() {
             />
           </div>
 
-          {/* Ratings */}
           <div className="form-group">
             <label className="form-label">Minimum Rating</label>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '0.84rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '0.84rem' }}>
               {[0, 4.5, 4.8].map((r) => (
                 <label key={r} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
                   <input
@@ -273,7 +243,6 @@ export default function ShopPage() {
             </div>
           </div>
 
-          {/* Availability */}
           <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.86rem', fontWeight: 600, cursor: 'pointer' }}>
             <input
               type="checkbox"
@@ -285,7 +254,7 @@ export default function ShopPage() {
         </aside>
 
         {/* Product Grid */}
-        <div style={{ gridColumn: 'span 3' }}>
+        <div>
           {filteredProducts.length > 0 ? (
             <div className="products-grid">
               {filteredProducts.map((product) => (
@@ -298,7 +267,7 @@ export default function ShopPage() {
                 background: 'var(--surface-lowest)',
                 border: '1px solid var(--outline-variant)',
                 borderRadius: 'var(--radius-md)',
-                padding: '48px 24px',
+                padding: '56px 24px',
                 textAlign: 'center',
               }}
             >

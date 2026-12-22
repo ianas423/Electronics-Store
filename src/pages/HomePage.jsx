@@ -38,24 +38,10 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. HERO SECTION */}
-      <section
-        style={{
-          background: 'var(--surface-lowest)',
-          borderBottom: '1px solid var(--outline-variant)',
-          padding: '44px 0',
-        }}
-      >
-        <div
-          className="container"
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '36px',
-            alignItems: 'center',
-          }}
-        >
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+      <section className="hero-section">
+        <div className="container hero-grid">
+          <div className="hero-content">
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
               <span className="badge badge-blue">
                 <BadgePercent size={13} /> Up to 18% Off Today
               </span>
@@ -64,16 +50,16 @@ export default function HomePage() {
               </span>
             </div>
 
-            <h1 style={{ fontSize: 'clamp(1.9rem, 3.6vw, 2.9rem)', letterSpacing: '-0.02em' }}>
+            <h1 className="hero-title">
               Upgrade Your Lifestyle with Smart Technology
             </h1>
 
-            <p style={{ fontSize: '1.05rem', color: 'var(--on-surface-variant)', maxWidth: '54ch' }}>
+            <p className="hero-subtitle">
               Discover the Latest Electronics at Amazing Prices. Shop electric kettles, tandoors,
               microwave ovens, hair dryers, and genuine home appliances delivered nationwide.
             </p>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', paddingTop: '4px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', paddingTop: '4px' }}>
               <Link to="/shop" className="btn btn-primary">
                 Shop Now <ArrowRight size={16} />
               </Link>
@@ -86,55 +72,37 @@ export default function HomePage() {
               style={{
                 display: 'flex',
                 flexWrap: 'wrap',
-                gap: '20px',
-                paddingTop: '10px',
+                gap: '22px',
+                paddingTop: '14px',
                 borderTop: '1px solid var(--surface-low)',
-                fontSize: '0.82rem',
+                fontSize: '0.84rem',
                 color: 'var(--on-surface-variant)',
               }}
             >
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
                 <Truck size={16} color="var(--secondary)" /> Cash on Delivery Nationwide
               </span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
                 <ShieldCheck size={16} color="var(--secondary)" /> Official Brand Warranty
               </span>
             </div>
           </div>
 
-          <div
-            style={{
-              borderRadius: 'var(--radius-lg)',
-              overflow: 'hidden',
-              border: '1px solid var(--outline-variant)',
-              background: 'var(--surface-low)',
-              boxShadow: 'var(--shadow-sm)',
-            }}
-          >
+          <div className="hero-image-card">
             <img
               src="images/image_1.png"
               alt="Al_syed Electronics Home & Kitchen Appliances Showcase"
-              style={{ width: '100%', aspectRatio: '16 / 10', objectFit: 'cover' }}
             />
           </div>
         </div>
       </section>
 
       {/* 2. PRODUCT CATEGORIES */}
-      <section className="container" style={{ paddingTop: '48px' }}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            marginBottom: '22px',
-            gap: '12px',
-            flexWrap: 'wrap',
-          }}
-        >
+      <section className="container section-block">
+        <div className="section-header">
           <div>
-            <h2 style={{ fontSize: '1.65rem' }}>Shop by Category</h2>
-            <p style={{ color: 'var(--on-surface-variant)', fontSize: '0.92rem' }}>
+            <h2 className="section-title">Shop by Category</h2>
+            <p className="section-subtitle">
               Explore our curated home, kitchen &amp; personal care electronics
             </p>
           </div>
@@ -143,30 +111,11 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-            gap: '16px',
-          }}
-        >
+        <div className="categories-grid">
           {CATEGORIES.map((cat) => {
             const Icon = ICON_MAP[cat.icon] || Cpu;
             return (
-              <Link
-                key={cat.id}
-                to={`/shop?category=${cat.id}`}
-                style={{
-                  background: 'var(--surface-lowest)',
-                  border: '1px solid var(--outline-variant)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '14px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '12px',
-                  transition: 'all var(--ease-state)',
-                }}
-              >
+              <Link key={cat.id} to={`/shop?category=${cat.id}`} className="category-pill-card">
                 <div
                   style={{
                     width: '48px',
@@ -183,10 +132,10 @@ export default function HomePage() {
                   <Icon size={22} />
                 </div>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--primary)' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.94rem', color: 'var(--primary)' }}>
                     {cat.name}
                   </div>
-                  <div style={{ fontSize: '0.76rem', color: 'var(--on-surface-variant)' }}>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--on-surface-variant)' }}>
                     {cat.count} Products
                   </div>
                 </div>
@@ -197,14 +146,14 @@ export default function HomePage() {
       </section>
 
       {/* 3. TODAY'S DEALS & LIMITED-TIME OFFERS */}
-      <section className="container" style={{ paddingTop: '52px' }}>
+      <section className="container section-block">
         <div
           style={{
             background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%)',
             color: '#FFFFFF',
             borderRadius: 'var(--radius-lg)',
-            padding: '28px 32px',
-            marginBottom: '24px',
+            padding: '32px',
+            marginBottom: '26px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -213,13 +162,13 @@ export default function HomePage() {
           }}
         >
           <div>
-            <span className="badge badge-warning" style={{ marginBottom: '8px' }}>
+            <span className="badge badge-warning" style={{ marginBottom: '10px' }}>
               <Clock size={12} /> Limited-Time Offers
             </span>
-            <h2 style={{ color: '#FFFFFF', fontSize: '1.7rem' }}>
+            <h2 style={{ color: '#FFFFFF', fontSize: '1.7rem', marginBottom: '6px' }}>
               Today&apos;s Deals on Home &amp; Kitchen Appliances
             </h2>
-            <p style={{ color: 'rgba(255,255,255,0.8)', fontSize: '0.92rem', marginTop: '4px' }}>
+            <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: '0.94rem' }}>
               Save up to 18% on Kenwood, Starx, Philips, and National best-selling models.
             </p>
           </div>
@@ -236,22 +185,14 @@ export default function HomePage() {
       </section>
 
       {/* 4. BEST SELLERS */}
-      <section className="container" style={{ paddingTop: '52px' }}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            marginBottom: '22px',
-            gap: '12px',
-          }}
-        >
+      <section className="container section-block">
+        <div className="section-header">
           <div>
-            <h2 style={{ fontSize: '1.65rem' }}>
+            <h2 className="section-title">
               <Award size={22} style={{ display: 'inline', verticalAlign: '-4px', color: 'var(--secondary)' }} />{' '}
               Best Selling Appliances
             </h2>
-            <p style={{ color: 'var(--on-surface-variant)', fontSize: '0.92rem' }}>
+            <p className="section-subtitle">
               Most ordered electronics by households across Pakistan
             </p>
           </div>
@@ -268,19 +209,11 @@ export default function HomePage() {
       </section>
 
       {/* 5. NEW ARRIVALS */}
-      <section className="container" style={{ paddingTop: '52px' }}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-end',
-            justifyContent: 'space-between',
-            marginBottom: '22px',
-            gap: '12px',
-          }}
-        >
+      <section className="container section-block">
+        <div className="section-header">
           <div>
-            <h2 style={{ fontSize: '1.65rem' }}>New Arrivals</h2>
-            <p style={{ color: 'var(--on-surface-variant)', fontSize: '0.92rem' }}>
+            <h2 className="section-title">New Arrivals</h2>
+            <p className="section-subtitle">
               Fresh 2026 models added to our showroom inventory
             </p>
           </div>
@@ -297,16 +230,16 @@ export default function HomePage() {
       </section>
 
       {/* 6. FEATURED BRANDS */}
-      <section className="container" style={{ paddingTop: '52px' }}>
+      <section className="container section-block">
         <div
           style={{
             background: 'var(--surface-lowest)',
             border: '1px solid var(--outline-variant)',
             borderRadius: 'var(--radius-lg)',
-            padding: '28px',
+            padding: '32px',
           }}
         >
-          <h3 style={{ fontSize: '1.25rem', marginBottom: '18px', textAlign: 'center' }}>
+          <h3 style={{ fontSize: '1.25rem', marginBottom: '20px', textAlign: 'center' }}>
             Featured Official Brands
           </h3>
           <div
@@ -321,15 +254,7 @@ export default function HomePage() {
               <Link
                 key={brand}
                 to={`/shop?brand=${encodeURIComponent(brand)}`}
-                style={{
-                  padding: '10px 20px',
-                  borderRadius: 'var(--radius-default)',
-                  background: 'var(--surface-low)',
-                  border: '1px solid var(--outline-variant)',
-                  fontWeight: 700,
-                  fontSize: '0.9rem',
-                  color: 'var(--primary)',
-                }}
+                className="btn btn-outline btn-sm"
               >
                 {brand}
               </Link>

@@ -38,7 +38,7 @@ export default function App() {
           <div className="store-body-wrap">
             <Sidebar />
             <div className="main-area">
-              <main style={{ flex: 1 }}>
+              <main className="main-content-pad">
                 <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/shop" element={<ShopPage />} />

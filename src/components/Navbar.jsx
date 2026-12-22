@@ -57,7 +57,7 @@ export default function Navbar() {
   return (
     <header className="store-header">
       <div className="header-inner">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="header-left">
           <button
             type="button"
             className="icon-action-btn mobile-menu-btn"
